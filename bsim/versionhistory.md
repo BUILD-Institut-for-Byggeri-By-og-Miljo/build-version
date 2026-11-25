@@ -1,5 +1,43 @@
 # BSim — Ændringslog
 
+## Version 8.26.11.25
+
+Ændringerne er i forhold til version 8.26.10.2. Punkter markeret **(resultater)** kan give andre simuleringsresultater end tidligere versioner for de samme modeller.
+
+### Modelfiler
+
+- **Ny filendelse .bsimxml** — Modeller gemmes med endelsen *.bsimxml*. Indholdet er det samme XML-format som i *.disxml*, men ældre versioner af BSim viser ikke filerne i deres fildialog og åbner dem ikke ved dobbeltklik. Filer med endelsen *.bsimxml* åbnes i BSim ved dobbeltklik.
+- **Gamle filer bevares** — Gemmes en model, der er åbnet fra en *.disxml*- eller *.dis*-fil, skrives en *.bsimxml*-fil i samme mappe, og den oprindelige fil ændres ikke.
+- **Filformatets version** — Modelfilen indeholder filformatets versionsnummer. En model gemt i et nyere filformat, end programmet kan læse, åbnes ikke, og der vises en besked.
+- **Ingen lokal sti** — Filhovedet indeholder kun filnavnet og ikke længere hele stien til filen på den computer, hvor modellen blev gemt.
+- **Eksempelmodeller** — Eksempelmodellerne i mappen Models er gemt som *.bsimxml* og bruger den nye vejrfil og standarddatabasen, så de kan åbnes og simuleres uden at vælge database eller vejrfil.
+
+### Vejrdata
+
+- **Ny vejrfil Danmark_2025.dry (resultater)** — DMI's nutidige referenceår (Referenceår 2025), konverteret fra DMI's EPW-fil og flyttet fra UTC til dansk normaltid. Der tages ikke højde for sommertid. De eksisterende vejrfiler følger fortsat med.
+- **Relativ fugt ved konvertering** — Relativ fugt regnes om til absolut fugt med samme mætningstryk og samme lufttryk som simuleringen. Tidligere blev der brugt et forenklet polynomium og fast 1013 hPa. Den relative fugt, BSim viser, svarer nu til kildedataene. Eksisterende DRY-filer skal konverteres igen for at få gavn af rettelsen.
+- **Ens DRY-filer** — Samme kildefil giver altid samme DRY-fil. Tidligere kom der tilfældige bytes i den ubrugte del af filens header.
+
+### Model og beregning
+
+- **Relativ fugt over vand (resultater)** — Den relative fugt i resultaterne (udeluft og zoner) regnes over vand ved alle temperaturer, som i DMI's og andre vejrdata. Tidligere blev den regnet over is under 0 °C, hvilket gav op til ca. 7 procentpoint for høj relativ fugt i frostvejr. Fugtmodellen regner fortsat over is.
+- **CO₂ fra personer (resultater)** — Personernes bidrag til zonens CO₂-koncentration var ca. 800 gange for lavt, og den sidste CO₂-afgivelse fortsatte uden for personbelastningens tidsprofil. Begge fejl er rettet. Modeller med CO₂-styret ventilation kan få mærkbart andre energi- og temperaturresultater.
+- **Beregnet solafgang gennem ruderne (resultater)** — Feltet *Lost* er fjernet fra zonedialogen. BSim beregner nu, hvor meget sol der går ud igen gennem ruderne, ud fra glasareal, rudernes optik og fladernes absorptans, og solen reflekteres mellem fladerne. En gemt *Lost*-værdi bruges ikke. En *.dis*-fil gemt med denne version kan ikke åbnes i ældre versioner.
+- **ToAir** — Andelen af solen direkte til rumluften er 0 i nye zoner. Eksisterende modeller beholder deres værdi.
+- **XSun (resultater)** — Den direkte sol lander, hvor solpletten falder, også når *Longwave* er slået fra, og kun på den første flade, strålen når indefra. Rammer pletten en rude, går en del ud, en del reflekteres, og en del optages i glasset. Sol gennem indvendige vinduer og huller går videre til naborummet. Feltet *Fraction* er fjernet, så resultatet kun afhænger af modelfilen.
+- **Åbninger (resultater)** — En åbning uden glas slipper al sol igennem, og et uigennemsigtigt vindue slipper ingen igennem.
+- **Varmeanlæg (resultater)** — Strålingsdelen fra radiatorer, gulvvarme, køling og lys går ikke længere tabt ved timeskift og når fladerne i samme tidsskridt. Flere anlæg i samme zone lægges sammen, og hver tarif får sin egen strålingsdel. Gulvvarme inde i en konstruktion uden termisk forsinkelse når nu konstruktionen.
+- **Konstruktioner (resultater)** — Med himmelstråling og med luft ind gennem konstruktionen forsvinder der ikke længere varme fra ydervæggen. Med stratificering regnes zonens varmebalance med luften i fladens højde. Et vindue mellem to rum i samme zone giver ikke længere en falsk varmekapacitet.
+- **Nye resultatkolonner** — *qHeatBal* (zonens varmebalance), *qFaceBal* (konstruktionens energibalance), *qConvGap* og glassets sol til rudens anden side (*qSunGlassOut*, *qSunGlassAdj*).
+
+### Hjælp
+
+- **Forfattere og copyright** — Forsiden viser forfatterne til brugervejledningen og programudviklingen, og copyright er opdateret til SBi 1999-2019 og BUILD, Aalborg Universitet, 2020-2026.
+
+### BSimCLI
+
+- **--options** — Ny parameter, der overskriver modellens simuleringsvalg. Exitkode 32, hvis valgene kræver noget, databasen eller maskinen mangler. Kun den bygning, der simuleres, skal have en *Site*.
+
 ## Version 8.26.10.2
 
 Første udgivelse siden videreudviklingen af BSim blev genoptaget i 2026. Ændringerne er i forhold til version 7.23.5.31. Punkter markeret **(resultater)** kan give andre simuleringsresultater end tidligere versioner for de samme modeller.
