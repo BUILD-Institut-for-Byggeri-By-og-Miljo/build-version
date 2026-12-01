@@ -1,5 +1,24 @@
 # BSim — Ændringslog
 
+## Version 8.26.12.1
+
+Ændringerne er i forhold til version 8.26.11.25. Punkter markeret **(resultater)** kan give andre simuleringsresultater end tidligere versioner for de samme modeller.
+
+### Vejrdata
+
+- **Referenceår 2025 uden tidsforskydning (resultater)** — *Danmark_2025.dry* er erstattet af *Danmark_DRY2025_2026-12-01.dry*. DMI's timeværdier gælder allerede for timen i dansk normaltid, så den forskydning på én time, der blev lagt ind i 8.26.11.18, gav en time for meget. Filen svarer nu til det, BSim selv laver ud fra DMI's EPW-fil. Eksempelmodellerne bruger den nye fil. *Danmark_2025.dry* følger ikke længere med, så modeller, der bruger den, skal have valgt den nye fil.
+- **Nye filnavne** — Vejrfiler, der følger med BSim, navngives med område, datasæt og konverteringsdato, fx *Danmark_DRY2025_2026-12-01.dry*. *Danmark_2013.dry* beholder sit navn.
+
+### Brugerflade
+
+- **Select Systems** — Listen over systemer i *ThermalZone Property* viser alle systemer uden at scrolle, også ved 100 % skalering i Windows.
+- **Reg. System Time Step** — Indstillingen under simuleringsvalgene vises gråt. Den har ikke haft nogen virkning siden 2011.
+
+### Hjælp
+
+- **Versionshistorik** — Versionshistorikken er samlet på én side nederst i menuen, med de ældre revisioner under de nyere.
+- **Reg. System Time Step** — Hjælpen oplyser, at indstillingen i øjeblikket er deaktiveret.
+
 ## Version 8.26.11.25
 
 Ændringerne er i forhold til version 8.26.10.2. Punkter markeret **(resultater)** kan give andre simuleringsresultater end tidligere versioner for de samme modeller.
