@@ -1,5 +1,46 @@
 # BSim — Ændringslog
 
+## Version 8.26.12.17
+
+Ændringerne er i forhold til version 8.26.12.1. Punkter markeret **(resultater)** kan give andre simuleringsresultater end tidligere versioner for de samme modeller.
+
+### Simulering
+
+- **Reg. System Time Step virker (resultater)** — Indstillingen kan vælges igen og har nu en virkning: Varme og køl reguleres i hvert tidsskridt i stedet for én gang pr. halvtime, så setpunkterne holdes bedre. Uden flueben er resultaterne uændrede. Det erstatter rettelsen i 8.26.12.1, hvor indstillingen blev vist gråt.
+- **Resultater pr. tidsskridt** — Under *Tsbi5 Options › General* er der kommet en ny boks, *Time Step Results*. Med *Save Time Step Results* skriver simuleringen filen `<model>_steps.txt` i modellens mappe. Filen har én række pr. tidsskridt med enten alle parametre eller kun dem fra en valgt parameterliste. Timegennemsnittet af tidsskridtene svarer til timeværdien.
+- **Varme- og fugtflux** — Der er fire nye resultatparametre på konstruktionerne: *HeatFlux1/2* (W/m²) og *MoistureFlux1/2* (g/m²h) gennem fladens to overflader. De er positive fra side 1 mod side 2.
+- **Naturlig ventilation** — Hvis en zone med naturlig ventilation ikke har vinduer eller åbninger, der kan åbnes, vises der en advarsel i check-listen. Advarslen stopper ikke simuleringen.
+- **Save in Log** — Logfilen kan nu gemmes med mere end 32767 parametre og blive større end 2 GB. Logfiler med højst 32767 parametre har samme format som før.
+
+### Fugt
+
+- **Bundet vand i varmekapaciteten (resultater)** — Med fugtberegning tæller vandet i konstruktionen med i dens varmekapacitet. Fugtige, tunge konstruktioner svinger derfor lidt mindre i temperatur. Uden fugtberegning er resultaterne uændrede.
+- **Luft gennem konstruktionen med latent varme (resultater)** — Når både fugt og latent varme er slået til, regnes luftstrømmen gennem en konstruktion med filtration nu rigtigt. Forskellen er typisk under 0,3 K i enkelte timer.
+
+### Brugerflade
+
+- **Simuleringsvalg gemmes** — Ændringer på fanen *Options* kommer med, når modellen gemmes, også selvom fanen stadig er åben. BSim spørger nu om at gemme, hvis kun en simuleringsoption er ændret.
+- **Reg. System Time Step og Multizone Model** — De to flueben huskes hver for sig og påvirker ikke længere hinanden.
+- **Parameters-fanen** — Alle afkrydsede output-parametre kommer med i *Parameter List*, også ved hurtige klik, og siden blinker ikke længere.
+- **Edit › Property** — Kommandoen (også Alt+Enter) åbner det element, der er markeret i træet, og ikke elementet bag menuen.
+- **Flere skærme** — Højrekliksmenuen i træet åbner ved musen, også på skærme til venstre for eller over hovedskærmen.
+- **Ventilation** — Advarslen om inlet-temperatur under *VAVCtrl* og *VAV2Ctrl* kommer først ved Apply/OK. *VAV2Ctrl* er ikke længere markeret som BETA. Der blinker ikke længere en liste op ved skift til *NightCoolCtrl*.
+- **Dialoger og træ** — Hele teksten *Multizone Model (beta)* vises nu. Gruppeboksene i varmepumpedialogen overlapper ikke længere. Ikonet for en flades opbygning i træet viser, om fladen har en opbygning.
+
+### BSimCLI
+
+- **Tidsskridt** — Anbefaler beregningen flere tidsskridt, går kørslen automatisk videre med op til 4096 tidsskridt, som ved Ja i BSim. Tidligere stoppede den med exitkode 40 ved 256 eller flere.
+- **Resultater pr. tidsskridt** — Funktionen slås til med options-bit 32768.
+- **Site og vejrfil** — Kun den bygning, der simuleres, tjekkes for *Site* og vejrfil.
+- **--database** — Hvis modellens egen database findes og bruges i stedet for den, der er angivet med *--database*, skrives det i loggen.
+
+### Hjælp
+
+- **Simuleringsvalg** — *Reg. System Time Step* er beskrevet, som den virker nu. Den nye boks *Time Step Results* og filen `<model>_steps.txt` er beskrevet under de generelle valg.
+- **Resultatparametre** — *HeatFlux1/2* og *MoistureFlux1/2* er med i listen over parametre i resultatloggen.
+- **Fugt** — Hjælpen beskriver, at bundet vand indgår i materialernes varmekapacitet.
+- **Naturlig ventilation** — Advarslen for zoner uden vinduer eller åbninger, der kan åbnes, er beskrevet.
+
 ## Version 8.26.12.1
 
 Ændringerne er i forhold til version 8.26.11.25. Punkter markeret **(resultater)** kan give andre simuleringsresultater end tidligere versioner for de samme modeller.
