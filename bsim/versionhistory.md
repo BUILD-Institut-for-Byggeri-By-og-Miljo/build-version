@@ -15,6 +15,7 @@
 ### Fugt
 
 - **Bundet vand i varmekapaciteten (resultater)** — Med fugtberegning tæller vandet i konstruktionen med i dens varmekapacitet. Fugtige, tunge konstruktioner svinger derfor lidt mindre i temperatur. Uden fugtberegning er resultaterne uændrede.
+- **Overfladens vandindhold (resultater)** — Vandindholdet i konstruktionens overflader (*Mc* for første og sidste node) følger nu overfladens relative fugt via materialets sorptionskurver med hysterese. Tidligere blev værdien kopieret fra nabonoden, så den på ydersider lå næsten fast hele året. Kun disse to resultatkolonner ændres. Temperaturer, relativ fugt og det indre vandindhold er uændrede.
 - **Luft gennem konstruktionen med latent varme (resultater)** — Når både fugt og latent varme er slået til, regnes luftstrømmen gennem en konstruktion med filtration nu rigtigt. Forskellen er typisk under 0,3 K i enkelte timer.
 
 ### Brugerflade
