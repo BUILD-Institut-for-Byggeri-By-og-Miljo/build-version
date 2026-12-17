@@ -40,6 +40,9 @@
 - **Resultatparametre** — *HeatFlux1/2* og *MoistureFlux1/2* er med i listen over parametre i resultatloggen.
 - **Fugt** — Hjælpen beskriver, at bundet vand indgår i materialernes varmekapacitet.
 - **Naturlig ventilation** — Advarslen for zoner uden vinduer eller åbninger, der kan åbnes, er beskrevet.
+- **VAV2-regulering** — Ny side om *VAV2Ctrl* med figurer.
+- **Om BSim og værktøjsbjælken** — Siden om *About BSim* har nyt billede og ny tekst, og siden om værktøjsbjælken er skrevet om.
+- **Rettelser** — Listen over parametre i resultatloggen er rettet, henvisninger til *BEAT*, *BSimBatch* og *Edit / Register* er fjernet, og en række links og billeder er rettet.
 
 ## Version 8.26.12.1
 
