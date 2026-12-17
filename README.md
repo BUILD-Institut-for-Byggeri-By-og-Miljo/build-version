@@ -10,6 +10,8 @@ Hostes på GitHub Pages bag eget domæne: **https://versions.build.dk**
 |---|---|
 | Be26 – seneste version | `https://versions.build.dk/be/be26/latest-version.txt` |
 | Be26 – versionshistorik | `https://versions.build.dk/be/be26/versionhistory.md` |
+| Be27 – seneste version | `https://versions.build.dk/be/be27/latest-version.txt` |
+| Be27 – versionshistorik | `https://versions.build.dk/be/be27/versionhistory.md` |
 | BSim – seneste version | `https://versions.build.dk/bsim/latest-version.txt` |
 | BSim – versionshistorik | `https://versions.build.dk/bsim/versionhistory.md` |
 | LCCbyg – seneste version | `https://versions.build.dk/lccbyg/latest-version.txt` |
