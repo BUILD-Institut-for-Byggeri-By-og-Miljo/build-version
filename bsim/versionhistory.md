@@ -34,16 +34,6 @@
 - **Site og vejrfil** — Kun den bygning, der simuleres, tjekkes for *Site* og vejrfil.
 - **--database** — Hvis modellens egen database findes og bruges i stedet for den, der er angivet med *--database*, skrives det i loggen.
 
-### Hjælp
-
-- **Simuleringsvalg** — *Reg. System Time Step* er beskrevet, som den virker nu. Den nye boks *Time Step Results* og filen `<model>_steps.txt` er beskrevet under de generelle valg.
-- **Resultatparametre** — *HeatFlux1/2* og *MoistureFlux1/2* er med i listen over parametre i resultatloggen.
-- **Fugt** — Hjælpen beskriver, at bundet vand indgår i materialernes varmekapacitet.
-- **Naturlig ventilation** — Advarslen for zoner uden vinduer eller åbninger, der kan åbnes, er beskrevet.
-- **VAV2-regulering** — Ny side om *VAV2Ctrl* med figurer.
-- **Om BSim og værktøjsbjælken** — Siden om *About BSim* har nyt billede og ny tekst, og siden om værktøjsbjælken er skrevet om.
-- **Rettelser** — Listen over parametre i resultatloggen er rettet, henvisninger til *BEAT*, *BSimBatch* og *Edit / Register* er fjernet, og en række links og billeder er rettet.
-
 ## Version 8.26.12.1
 
 Ændringerne er i forhold til version 8.26.11.25. Punkter markeret **(resultater)** kan give andre simuleringsresultater end tidligere versioner for de samme modeller.
